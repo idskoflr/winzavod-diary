@@ -1,0 +1,359 @@
+[
+  {
+    "title": "Обращаться осторожно",
+    "gallery": "Галерея АРТЗИП",
+    "startsOn": "2026-11-21",
+    "endsOn": "2026-12-04",
+    "source": "https://www.afisha.ru/exhibition/obrashchatsya-ostorozhno-1016932/"
+  },
+  {
+    "title": "Свое место",
+    "gallery": "Галерея БИС АРТ",
+    "startsOn": "2026-11-19",
+    "endsOn": "2026-11-22",
+    "source": "https://www.winzavod.ru/calendar/exhibitions/svoe-mesto/"
+  },
+  {
+    "title": "ANTIQUITAS",
+    "gallery": "Галерея a—с—т—р—a",
+    "startsOn": "2026-11-04",
+    "endsOn": "2026-12-13",
+    "source": "https://www.winzavod.ru/calendar/exhibitions/antiquitas/"
+  },
+  {
+    "title": "Арт-шаффл 43.0",
+    "gallery": "Галерея БИС АРТ",
+    "startsOn": "2026-11-03",
+    "endsOn": "2026-11-15",
+    "source": "https://www.winzavod.ru/calendar/exhibitions/art-shaffl-43-0/"
+  },
+  {
+    "title": "Искренность",
+    "gallery": "Галерея ФАЙНАРТ",
+    "startsOn": "2026-10-22",
+    "endsOn": "2026-12-06",
+    "source": "https://www.winzavod.ru/calendar/exhibitions/iskrennost/"
+  },
+  {
+    "title": "Дикие камни",
+    "gallery": "ПиранезиLAB",
+    "startsOn": "2026-10-21",
+    "endsOn": "2026-11-29",
+    "source": "https://www.winzavod.ru/calendar/exhibitions/dikie-kamni/"
+  },
+  {
+    "title": "Что ты сделал для хип-хопа в свои годы",
+    "gallery": "Галерея Школы дизайна НИУ ВШЭ",
+    "startsOn": "2026-10-21",
+    "endsOn": "2026-12-01",
+    "source": "https://www.winzavod.ru/calendar/exhibitions/chto-ty-sdelal-dlya-khip-khopa-v-svoi-gody/"
+  },
+  {
+    "title": "Место, где места нет",
+    "gallery": "Галерея Тотибадзе",
+    "startsOn": "2026-10-21",
+    "endsOn": "2026-12-06",
+    "source": "https://www.winzavod.ru/calendar/exhibitions/mesto-gde-mesta-net/"
+  },
+  {
+    "title": "10-26",
+    "gallery": "Галерея Икс Эль",
+    "startsOn": "2026-10-21",
+    "endsOn": "2026-11-28",
+    "source": "https://www.winzavod.ru/calendar/exhibitions/10-26/"
+  },
+  {
+    "title": "Громкая тишина касания",
+    "gallery": "Галерея БИС АРТ",
+    "startsOn": "2026-10-21",
+    "endsOn": "2026-11-01",
+    "source": "https://www.winzavod.ru/calendar/exhibitions/gromkaya-tishina-kasaniya/"
+  },
+  {
+    "title": "Дом у реки",
+    "gallery": "Галерея pop/off/art",
+    "startsOn": "2026-10-21",
+    "endsOn": "2026-11-26",
+    "source": "https://www.winzavod.ru/calendar/exhibitions/dom-u-reki/"
+  },
+  {
+    "title": "Живя, живи",
+    "gallery": "Галерея PENNLAB",
+    "startsOn": "2026-10-21",
+    "endsOn": "2026-11-29",
+    "source": "https://www.winzavod.ru/calendar/exhibitions/zhivya-zhivi/"
+  },
+  {
+    "title": "Большой всплеск",
+    "gallery": "БУДУЩЕЕ/FUTURO",
+    "startsOn": "2026-10-21",
+    "endsOn": "2026-12-04",
+    "source": "https://www.winzavod.ru/calendar/exhibitions/bolshoy-vsplesk/"
+  },
+  {
+    "title": "Неполное собрание сочинений",
+    "gallery": "11.12 GALLERY",
+    "startsOn": "2026-10-21",
+    "endsOn": "2026-12-05",
+    "source": "https://www.winzavod.ru/calendar/exhibitions/nepolnoe-sobranie-sochineniy/"
+  },
+  {
+    "title": "Ближний космос",
+    "gallery": "Галерея ФАЙНАРТ",
+    "startsOn": "2026-10-20",
+    "endsOn": "2026-10-22",
+    "source": "https://www.winzavod.ru/calendar/exhibitions/blizhniy-kosmos/"
+  },
+  {
+    "title": "Арт-шаффл 42.0",
+    "gallery": "Галерея БИС АРТ",
+    "startsOn": "2026-09-22",
+    "endsOn": "2026-10-18",
+    "source": "https://www.winzavod.ru/calendar/exhibitions/art-shaffl-42-0/"
+  },
+  {
+    "title": "Остранение",
+    "gallery": "Галерея ФАЙНАРТ",
+    "startsOn": "2026-09-16",
+    "endsOn": "2026-10-18",
+    "source": "https://www.winzavod.ru/calendar/exhibitions/ostranenie/"
+  },
+  {
+    "title": "Стеклянный купол",
+    "gallery": "Галерея a—с—т—р—a",
+    "startsOn": "2026-09-16",
+    "endsOn": "2026-10-30",
+    "source": "https://www.winzavod.ru/calendar/exhibitions/steklyannyy-kupol/"
+  },
+  {
+    "title": "– И такое бывает.",
+    "gallery": "ПиранезиLAB",
+    "startsOn": "2026-09-02",
+    "endsOn": "2026-10-17",
+    "source": "https://www.winzavod.ru/calendar/exhibitions/-i-takoe-byvaet/"
+  },
+  {
+    "title": "Мы выбираем — нас выбирают",
+    "gallery": "Галерея Школы дизайна НИУ ВШЭ",
+    "startsOn": "2026-09-02",
+    "endsOn": "2026-10-13",
+    "source": "https://www.winzavod.ru/calendar/exhibitions/my-vybiraem-nas-vybirayut/"
+  },
+  {
+    "title": "Что не сбудется, то нам приснится",
+    "gallery": "Галерея pop/off/art",
+    "startsOn": "2026-09-02",
+    "endsOn": "2026-10-15",
+    "source": "https://www.winzavod.ru/calendar/exhibitions/chto-ne-sbudetsya-to-nam-prisnitsya/"
+  },
+  {
+    "title": "Ветрено в раю",
+    "gallery": "Галерея PENNLAB",
+    "startsOn": "2026-09-02",
+    "endsOn": "2026-09-29",
+    "source": "https://www.winzavod.ru/calendar/exhibitions/vetreno-v-rayu/"
+  },
+  {
+    "title": "Релапс",
+    "gallery": "Галерея Ovcharenko",
+    "startsOn": "2026-09-02",
+    "endsOn": "2026-12-06",
+    "source": "https://www.winzavod.ru/calendar/exhibitions/relaps/"
+  },
+  {
+    "title": "Как на дрожжах",
+    "gallery": "11.12 GALLERY",
+    "startsOn": "2026-09-02",
+    "endsOn": "2026-10-17",
+    "source": "https://www.winzavod.ru/calendar/exhibitions/kak-na-drozhzhakh/"
+  },
+  {
+    "title": "Регионы. Ничего не происходит",
+    "gallery": "Галерея ФАЙНАРТ",
+    "startsOn": "2026-08-04",
+    "endsOn": "2026-09-15",
+    "source": "https://www.winzavod.ru/calendar/exhibitions/regiony-nichego-ne-proiskhodit/"
+  },
+  {
+    "title": "Купальный сезон",
+    "gallery": "ПиранезиLAB",
+    "startsOn": "2026-07-08",
+    "endsOn": "2026-08-16",
+    "source": "https://www.winzavod.ru/calendar/exhibitions/gruppovaya-vystavka-kupalnyy-sezon/"
+  },
+  {
+    "title": "Временные монументы",
+    "gallery": "ПиранезиLAB",
+    "startsOn": "2026-05-26",
+    "endsOn": "2026-07-04",
+    "source": "https://www.winzavod.ru/calendar/exhibitions/vremennye-monumenty/"
+  },
+  {
+    "title": "Бумажный сад",
+    "gallery": "Галерея Тотибадзе",
+    "startsOn": "2026-04-15",
+    "endsOn": "2026-05-24",
+    "source": "https://www.winzavod.ru/calendar/exhibitions/bumazhnyy-sad/"
+  },
+  {
+    "title": "Тихий час",
+    "gallery": "Галерея Икс Эль",
+    "startsOn": "2026-04-15",
+    "endsOn": "2026-05-16",
+    "source": "https://www.winzavod.ru/calendar/exhibitions/tikhiy-chas/"
+  },
+  {
+    "title": "Свет идет из-под земли",
+    "gallery": "БУДУЩЕЕ/FUTURO",
+    "startsOn": "2026-04-15",
+    "endsOn": "2026-05-22",
+    "source": "https://www.winzavod.ru/calendar/exhibitions/svet-idet-iz-pod-zemli/"
+  },
+  {
+    "title": "Путь времени",
+    "gallery": "Галерея pop/off/art",
+    "startsOn": "2026-02-04",
+    "endsOn": "2026-03-01",
+    "source": "https://www.winzavod.ru/calendar/exhibitions/put-vremeni/"
+  },
+  {
+    "title": "Тайна живого вещества",
+    "gallery": "Галерея PENNLAB",
+    "startsOn": "2026-02-04",
+    "endsOn": "2026-02-27",
+    "source": "https://www.winzavod.ru/calendar/exhibitions/tayna-zhivogo-veshchestva/"
+  },
+  {
+    "title": "Стрелки вне времени",
+    "gallery": "Галерея БИС АРТ",
+    "startsOn": "2026-01-21",
+    "endsOn": "2026-02-03",
+    "source": "https://www.winzavod.ru/calendar/exhibitions/strelki-vne-vremeni/"
+  },
+  {
+    "title": "Doll’s Dream / На плечах слепых гигантов",
+    "gallery": "БУДУЩЕЕ/FUTURO",
+    "startsOn": "2026-01-21",
+    "endsOn": "2026-03-22",
+    "source": "https://www.winzavod.ru/calendar/exhibitions/doll-s-dream-na-plechakh-slepykh-gigantov-/"
+  },
+  {
+    "title": "Великий беспорядок",
+    "gallery": "Галерея Школы дизайна НИУ ВШЭ",
+    "startsOn": "2025-12-10",
+    "endsOn": "2026-01-13",
+    "source": "https://www.winzavod.ru/calendar/exhibitions/velikiy-besporyadok/"
+  },
+  {
+    "title": "Арривидерчи, Рома",
+    "gallery": "11.12 GALLERY",
+    "startsOn": "2025-10-21",
+    "endsOn": "2025-11-29",
+    "source": "https://www.winzavod.ru/calendar/exhibitions/arrividerchi-roma/"
+  },
+  {
+    "title": "«Предметы о поверхности, пространстве и красоте»",
+    "gallery": "БУДУЩЕЕ/FUTURO",
+    "startsOn": "2025-09-03",
+    "endsOn": "2025-10-17",
+    "source": "https://www.winzavod.ru/calendar/exhibitions/predmety-o-poverkhnosti-prostranstve-i-krasote-/"
+  },
+  {
+    "title": "О чем говорят цветы? От гербария к цветочному гороскопу",
+    "gallery": "Галерея Школы дизайна НИУ ВШЭ",
+    "startsOn": "2025-07-09",
+    "endsOn": "2025-08-27",
+    "source": "https://www.winzavod.ru/calendar/exhibitions/o-chem-govoryat-tsvety-ot-gerbariya-k-tsvetochnomu-goroskopu/"
+  },
+  {
+    "title": "Искусство книги. Школа, издательство, сообщество",
+    "gallery": "Галерея Школы дизайна НИУ ВШЭ",
+    "startsOn": "2025-01-28",
+    "endsOn": "2025-03-05",
+    "source": "https://www.winzavod.ru/calendar/exhibitions/iskusstvo-knigi-shkola-izdatelstvo-soobshchestvo/"
+  },
+  {
+    "title": "Пацанский цитатник",
+    "gallery": "11.12 GALLERY",
+    "startsOn": "2025-01-28",
+    "endsOn": "2025-03-09",
+    "source": "https://www.winzavod.ru/calendar/exhibitions/patsanskiy-tsitatnik/"
+  },
+  {
+    "title": "Реинкарнация покинутых",
+    "gallery": "Галерея a—с—т—р—a",
+    "startsOn": "2024-12-18",
+    "endsOn": "2025-01-24",
+    "source": "https://www.winzavod.ru/calendar/exhibitions/reinkarnatsiya-pokinutykh/"
+  },
+  {
+    "title": "Оптика надежды",
+    "gallery": "Галерея PENNLAB",
+    "startsOn": "2024-09-11",
+    "endsOn": "2024-11-04",
+    "source": "https://www.winzavod.ru/calendar/exhibitions/optika-nadezhdy/"
+  },
+  {
+    "title": "Два оборота вокруг радуги",
+    "gallery": "Галерея a—с—т—р—a",
+    "startsOn": "2024-03-05",
+    "endsOn": "2024-04-13",
+    "source": "https://www.winzavod.ru/calendar/exhibitions/dva-oborota-vokrug-radugi-/"
+  },
+  {
+    "title": "Sublime landscapes/Гибридные ландшафты",
+    "gallery": "Галерея PENNLAB",
+    "startsOn": "2023-12-06",
+    "endsOn": "2024-01-18",
+    "source": "https://www.winzavod.ru/calendar/exhibitions/sublime-landscapes-gibridnye-landshafty/"
+  },
+  {
+    "title": "Качалково",
+    "gallery": "Галерея Ovcharenko",
+    "startsOn": "2023-12-06",
+    "endsOn": "2024-01-19",
+    "source": "https://www.winzavod.ru/calendar/exhibitions/kachalkovo-/"
+  },
+  {
+    "title": "Держи",
+    "gallery": "Галерея ФАЙНАРТ",
+    "startsOn": "2023-03-08",
+    "endsOn": "2023-04-29",
+    "source": "https://www.winzavod.ru/calendar/exhibitions/derzhi/"
+  },
+  {
+    "title": "Сибирь / Hometown",
+    "gallery": "Галерея Тотибадзе",
+    "startsOn": "2023-01-24",
+    "endsOn": "2023-03-05",
+    "source": "https://www.winzavod.ru/calendar/exhibitions/sibir-hometown/"
+  },
+  {
+    "title": "Сок из камня и земли",
+    "gallery": "Галерея a—с—т—р—a",
+    "startsOn": "2023-01-24",
+    "endsOn": "2023-02-20",
+    "source": "https://www.winzavod.ru/calendar/exhibitions/sok-iz-kamnya-i-zemli/"
+  },
+  {
+    "title": "Качели метамодерна",
+    "gallery": "Галерея БИС АРТ",
+    "startsOn": "2022-12-22",
+    "endsOn": "2023-01-11",
+    "source": "https://www.winzavod.ru/calendar/exhibitions/kacheli-metamoderna/"
+  },
+  {
+    "title": "Пластика Лихих",
+    "gallery": "Галерея ФАЙНАРТ",
+    "startsOn": "2022-08-04",
+    "endsOn": "2022-09-10",
+    "source": "https://www.winzavod.ru/calendar/exhibitions/plastika-likhikh/"
+  },
+  {
+    "title": "ВПЕРЁД",
+    "gallery": "11.12 GALLERY",
+    "startsOn": "2022-01-25",
+    "endsOn": "2022-02-27",
+    "source": "https://www.winzavod.ru/calendar/exhibitions/vpered/"
+  }
+]
