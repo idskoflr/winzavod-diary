@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { Alert, Button, Select, TextArea, TextInput, ThemeProvider } from '@gravity-ui/uikit'
 import '@gravity-ui/uikit/styles/fonts.css'
@@ -6,11 +6,8 @@ import '@gravity-ui/uikit/styles/styles.css'
 import './style.css'
 import exhibitionCatalog from './exhibitions.json'
 
-const storageKey = 'winzavod-diary'
-const demoRegistrationKey = 'winzavod-demo-registered'
-const demoSessionKey = 'winzavod-demo-session'
-const demoEmail = 'visitor@example.com'
-const demoCode = '123456'
+import { deleteExhibition, importDiary, readDiary, readLocalDiary, saveExhibition, supabase } from './diary-api'
+
 const galleries = [
   'Галерея Ovcharenko',
   '11.12 GALLERY',
@@ -85,105 +82,122 @@ function ExhibitionTitle({ initialValue, gallery, date }) {
   )
 }
 
-function DemoAccess({ registered, onSuccess }) {
+function EmailAccess() {
   const [email, setEmail] = useState('')
-  const [code, setCode] = useState('')
-  const [showCode, setShowCode] = useState(false)
-  const [checking, setChecking] = useState(false)
-  const [error, setError] = useState('')
+  const [sentTo, setSentTo] = useState('')
+  const [busy, setBusy] = useState(false)
+  const [error, setError] = useState(() => {
+    const query = new URLSearchParams(window.location.search)
+    const hash = new URLSearchParams(window.location.hash.slice(1))
+    return query.has('error') || hash.has('error')
+      ? 'Ссылка недействительна или устарела. Запросите новую.'
+      : ''
+  })
 
-  function requestCode(event) {
+  async function submit(event) {
     event.preventDefault()
-    if (email.trim().toLowerCase() !== demoEmail) {
-      setError(`Введи тестовый адрес ${demoEmail}.`)
-      return
-    }
+    if (busy) return
+    setBusy(true)
     setError('')
-    setShowCode(true)
-  }
-
-  async function verifyCode(event) {
-    event.preventDefault()
-    setError('')
-    setChecking(true)
-    await new Promise(resolve => window.setTimeout(resolve, 350))
-    setChecking(false)
-    if (code.trim() !== demoCode) {
-      setError(`Код не подходит. Попробуй ${demoCode}.`)
-      return
-    }
     try {
-      onSuccess()
-    } catch {
-      setError('Не удалось сохранить демо-вход в браузере.')
+      const address = email.trim()
+      const { error } = await supabase.auth.signInWithOtp({
+        email: address,
+        options: { emailRedirectTo: new URL(window.location.pathname, window.location.origin).href },
+      })
+      if (error) throw error
+      setSentTo(address)
+    } catch (failure) {
+      setError(failure.status === 429
+        ? 'Слишком много запросов. Подождите и попробуйте снова.'
+        : 'Не удалось отправить ссылку. Проверьте адрес и попробуйте снова.')
+    } finally {
+      setBusy(false)
     }
   }
 
   return (
     <section>
-      <h1>{showCode ? 'Введите код' : registered ? 'Вход' : 'Регистрация'}</h1>
-      <p>Демо-вход. Письмо не отправляется.</p>
-      {showCode ? (
-        <form key="code" onSubmit={verifyCode}>
-          <p>Демонстрационный код — <strong>{demoCode}</strong>.</p>
-          <label>
-            <span>Код</span>
-            <TextInput value={code} onUpdate={setCode} disabled={checking}
-              controlProps={{ required: true, inputMode: 'numeric', autoComplete: 'off' }} />
-          </label>
-          {error && <div role="alert"><Alert theme="danger" message={error} /></div>}
-          <div className="actions">
-            <Button type="submit" view="action" disabled={checking}>
-              {checking ? 'Проверяем код…' : registered ? 'Войти' : 'Зарегистрироваться'}
-            </Button>
-            <Button type="button" view="outlined" disabled={checking} onClick={() => {
-              setCode('')
-              setError('')
-              setShowCode(false)
-            }}>Изменить адрес</Button>
-          </div>
-        </form>
-      ) : (
-        <form key="email" onSubmit={requestCode}>
+      <h1>{sentTo ? 'Проверьте почту' : 'Вход в дневник'}</h1>
+      <form onSubmit={submit}>
+        {sentTo ? (
+          <p role="status">Мы отправили ссылку на {sentTo}. Откройте письмо и перейдите по ссылке, чтобы войти в дневник.</p>
+        ) : (
           <label>
             <span>Электронная почта</span>
-            <TextInput type="email" value={email} onUpdate={setEmail}
-              controlProps={{ required: true, autoComplete: 'off' }} />
+            <TextInput type="email" value={email} onUpdate={setEmail} disabled={busy}
+              controlProps={{ required: true, autoComplete: 'email' }} />
           </label>
-          <p>Тестовый адрес — <strong>{demoEmail}</strong>.</p>
-          {error && <div role="alert"><Alert theme="danger" message={error} /></div>}
-          <Button type="submit" view="action">Получить код</Button>
-        </form>
-      )}
+        )}
+        {error && <div role="alert"><Alert theme="danger" message={error} /></div>}
+        <div className="actions">
+          <Button type="submit" view="action" disabled={busy}>{sentTo ? 'Отправить ссылку снова' : 'Получить ссылку'}</Button>
+          {sentTo && <Button type="button" view="outlined" disabled={busy} onClick={() => {
+            setError('')
+            setSentTo('')
+          }}>Изменить адрес</Button>}
+        </div>
+      </form>
     </section>
   )
 }
 
-function App() {
-  const [registered, setRegistered] = useState(() => localStorage.getItem(demoRegistrationKey) === '1')
-  const [signedIn, setSignedIn] = useState(() => sessionStorage.getItem(demoSessionKey) === '1')
-  const [visits, setVisits] = useState(() => {
-    const saved = JSON.parse(localStorage.getItem(storageKey) || '[]')
-    return saved.filter(item => item.entries.length > 0)
+function Diary({ session }) {
+  const [visits, setVisits] = useState([])
+  const [loadState, setLoadState] = useState('loading')
+  const [busy, setBusy] = useState(false)
+  const [legacy] = useState(readLocalDiary)
+  const importKey = `winzavod-diary-imported:${session.user.id}`
+  const [imported, setImported] = useState(() => {
+    try {
+      return localStorage.getItem(importKey) === '1'
+    } catch {
+      return false
+    }
   })
   const [page, setPage] = useState({ screen: 'diary' })
   const [date, setDate] = useState('')
   const [draft, setDraft] = useState({})
   const [gallery, setGallery] = useState('')
   const [error, setError] = useState('')
+  const pendingSave = useRef(null)
   const visit = visits.find(item => item.id === page.visitId)
   const entry = visit?.entries.find(item => item.id === page.entryId)
 
-  function signIn() {
-    localStorage.setItem(demoRegistrationKey, '1')
-    sessionStorage.setItem(demoSessionKey, '1')
-    setRegistered(true)
-    setSignedIn(true)
+  useEffect(() => {
+    let active = true
+    readDiary(session).then(data => {
+      if (active) {
+        setVisits(data)
+        setLoadState('ready')
+      }
+    }).catch(() => {
+      if (active) setLoadState('error')
+    })
+    return () => { active = false }
+  }, [])
+
+  async function refresh() {
+    setLoadState('loading')
+    try {
+      setVisits(await readDiary(session))
+      setLoadState('ready')
+    } catch {
+      setLoadState('error')
+    }
   }
 
-  function signOut() {
-    sessionStorage.removeItem(demoSessionKey)
-    setSignedIn(false)
+  async function run(action, message) {
+    if (busy) return
+    setBusy(true)
+    setError('')
+    try {
+      await action()
+    } catch {
+      setError(message)
+    } finally {
+      setBusy(false)
+    }
   }
 
   function navigate(screen, visitId, entryId) {
@@ -192,15 +206,11 @@ function App() {
     window.scrollTo(0, 0)
   }
 
-  function persist(next) {
-    try {
-      localStorage.setItem(storageKey, JSON.stringify(next))
-    } catch {
-      setError('Не удалось сохранить данные в браузере.')
-      return false
-    }
-    setVisits(next)
-    return true
+  function signOut() {
+    run(async () => {
+      const { error } = await supabase.auth.signOut({ scope: 'local' })
+      if (error) throw error
+    }, 'Не удалось выйти. Попробуйте снова.')
   }
 
   function saveEntry(event) {
@@ -208,61 +218,87 @@ function App() {
     const form = new FormData(event.currentTarget)
     const values = Object.fromEntries(fields.map(({ name }) => [name, (form.get(name) ?? '').trim()]))
     values.gallery = gallery === otherGallery ? (form.get('customGallery') ?? '').trim() : gallery
-    if (!values.title || !values.gallery) {
-      setError('Введите название выставки и галерею.')
+    if (!(visit?.date ?? date) || !values.title || !values.gallery) {
+      setError('Укажите дату посещения, название выставки и галерею.')
       return
     }
-    const currentVisit = visit ?? { id: crypto.randomUUID(), date, entries: [] }
-    const updated = {
-      ...currentVisit,
-      entries: [...currentVisit.entries, { id: crypto.randomUUID(), ...values }],
+
+    const signature = JSON.stringify([visit?.id, visit?.date ?? date, values])
+    if (pendingSave.current?.signature !== signature) {
+      pendingSave.current = { signature, visitId: visit?.id ?? crypto.randomUUID(), entryId: crypto.randomUUID() }
     }
-    const next = visit ? visits.map(item => item.id === updated.id ? updated : item) : [...visits, updated]
-    if (persist(next)) {
+    const { visitId, entryId } = pendingSave.current
+    run(async () => {
+      await saveExhibition(session, visitId, visit ? null : date, { id: entryId, ...values })
+      pendingSave.current = null
       setDraft({})
       setGallery('')
-      navigate('visit', updated.id)
-    }
+      navigate('visit', visitId)
+      await refresh()
+    }, 'Не удалось подтвердить сохранение. Проверьте соединение и попробуйте снова.')
   }
 
   function deleteEntry() {
-    const lastEntry = visit.entries.length === 1
-    const message = lastEntry
-      ? `Удалить запись «${entry.title}» и это посещение?`
-      : `Удалить запись «${entry.title}»?`
-    if (!window.confirm(message)) return
-
-    if (lastEntry) {
-      if (persist(visits.filter(item => item.id !== visit.id))) navigate('diary')
-      return
-    }
-
-    const updated = { ...visit, entries: visit.entries.filter(item => item.id !== entry.id) }
-    const next = visits.map(item => item.id === updated.id ? updated : item)
-    if (persist(next)) navigate('visit', updated.id)
+    if (busy || !window.confirm(`Удалить запись «${entry.title}»? Если она последняя, посещение тоже будет удалено.`)) return
+    run(async () => {
+      const removedVisit = await deleteExhibition(session, visit.id, entry.id)
+      if (removedVisit) navigate('diary')
+      else navigate('visit', visit.id)
+      await refresh()
+    }, 'Не удалось подтвердить удаление. Обновите дневник, чтобы проверить результат.')
   }
 
+  const existingEntries = new Set(visits.flatMap(item => item.entries.map(record => record.id)))
+  const hasLocalEntries = legacy?.some(item => item.entries.some(record => !existingEntries.has(record.id)))
+
+  function transferDiary() {
+    if (busy || !window.confirm(`Перенести записи из этого браузера в дневник ${session.user.email}?`)) return
+    run(async () => {
+      await importDiary(session, legacy)
+      setImported(true)
+      try {
+        localStorage.setItem(importKey, '1')
+      } catch {
+        // The server already saved the records.
+      }
+      await refresh()
+    }, 'Перенос прервался. Можно повторить его без дубликатов. Локальные записи сохранены.')
+  }
+
+  if (loadState === 'loading') return <section><p role="status">Загружаем дневник…</p></section>
+  if (loadState === 'error') return (
+    <section>
+      <div role="alert"><Alert theme="danger" message="Не удалось загрузить дневник." /></div>
+      <div className="actions">
+        <Button view="action" onClick={refresh}>Повторить загрузку</Button>
+        <Button view="outlined" disabled={busy} onClick={signOut}>Выйти</Button>
+      </div>
+      {error && <div role="alert"><Alert theme="danger" message={error} /></div>}
+    </section>
+  )
+
+  const screen = page.visitId && !visit ? 'diary' : page.entryId && !entry ? 'visit' : page.screen
   return (
-    <main>
-      <header className="diary-header">
-        <img src="/winzavod-logo.svg" alt="Центр современного искусства Винзавод" width="111" height="125" />
-        <span>Выставочный дневник Винзавода</span>
-      </header>
-      {!signedIn && <DemoAccess registered={registered} onSuccess={signIn} />}
-      {signedIn && page.screen === 'diary' && (
+    <>
+      {screen === 'diary' && (
         <section>
           <h1>Дневник</h1>
           <div className="diary-session">
-            <span>Демо-вход</span>
-            <Button view="outlined" onClick={signOut}>Выйти</Button>
+            <span>{session.user.email}</span>
+            <Button view="outlined" disabled={busy} onClick={signOut}>Выйти</Button>
           </div>
+          {error && <div role="alert"><Alert theme="danger" message={error} /></div>}
+          {legacy === null && <p>Не удалось прочитать старые записи в этом браузере.</p>}
+          {!imported && hasLocalEntries && (
+            <Button view="outlined" disabled={busy} onClick={transferDiary}>Перенести записи из этого браузера</Button>
+          )}
           {visits.length === 0 && <p>Добавьте первое посещение, чтобы сохранить впечатления о выставках.</p>}
-          <Button view="action" onClick={() => { setDate(''); navigate('visit') }}>Новое посещение</Button>
+          <Button view="action" disabled={busy} onClick={() => { pendingSave.current = null; setDate(''); navigate('visit') }}>Новое посещение</Button>
           {visits.length > 0 && (
             <ul className="diary-visits">
               {[...visits].reverse().map(({ id, date, entries: [first, ...rest] }) => (
                 <li key={id}>
-                  <Button view="flat" width="max" size="l" className="diary-visit" onClick={() => navigate('visit', id)}>
+                  <Button view="flat" width="max" size="l" className="diary-visit" disabled={busy} onClick={() => navigate('visit', id)}>
                     <span className="list-content exhibition-label">
                       <strong>{first.title}</strong>
                       <span>{first.gallery} · <time dateTime={date}>{dateFormat.format(new Date(date))}</time></span>
@@ -276,7 +312,7 @@ function App() {
           )}
         </section>
       )}
-      {signedIn && page.screen === 'visit' && (
+      {screen === 'visit' && (
         <section>
           <Button view="outlined" onClick={() => { setDraft({}); setGallery(''); navigate('diary') }}>← К дневнику</Button>
           <h1>{visit ? 'Посещения' : 'Новое посещение'}</h1>
@@ -296,14 +332,18 @@ function App() {
               </ul>
             </>
           ) : (
-            <form onSubmit={event => { event.preventDefault(); navigate('entry') }}>
-              <label><span>Дата посещения <span className="required-mark" aria-hidden="true">*</span></span><input type="date" required value={date} onChange={event => setDate(event.target.value)} /></label>
+            <form onSubmit={event => {
+              event.preventDefault()
+              setDate(new FormData(event.currentTarget).get('date'))
+              navigate('entry')
+            }}>
+              <label><span>Дата посещения <span className="required-mark" aria-hidden="true">*</span></span><input type="date" name="date" required value={date} onChange={event => setDate(event.target.value)} /></label>
               <Button view="action" type="submit">Добавить выставку</Button>
             </form>
           )}
         </section>
       )}
-      {signedIn && page.screen === 'entry' && (
+      {screen === 'entry' && (
         <section>
           <h1>{entry ? entry.title : 'Новая запись'}</h1>
           {entry ? (
@@ -319,13 +359,13 @@ function App() {
               </dl>
               {error && <div role="alert"><Alert theme="danger" message={error} /></div>}
               <div className="actions">
-                <Button view="outlined" onClick={() => navigate('visit', visit.id)}>← К посещениям</Button>
-                <Button view="outlined-danger" onClick={deleteEntry}>Удалить запись</Button>
+                <Button view="outlined" disabled={busy} onClick={() => navigate('visit', visit.id)}>← К посещениям</Button>
+                <Button view="outlined-danger" disabled={busy} onClick={deleteEntry}>Удалить запись</Button>
               </div>
             </>
           ) : (
             <form onSubmit={saveEntry}>
-              <Button type="button" view="outlined" onClick={event => {
+              <Button type="button" view="outlined" disabled={busy} onClick={event => {
                 setDraft(Object.fromEntries(new FormData(event.currentTarget.form)))
                 navigate('visit', visit?.id)
               }}>← К посещениям</Button>
@@ -360,13 +400,41 @@ function App() {
               ))}
               {error && <div role="alert"><Alert theme="danger" message={error} /></div>}
               <div className="actions">
-                <Button view="action" type="submit">Сохранить</Button>
-                <Button type="button" view="outlined" onClick={() => { setDraft({}); setGallery(''); navigate('visit', visit?.id) }}>Отмена</Button>
+                <Button view="action" type="submit" disabled={busy}>Сохранить</Button>
+                <Button type="button" view="outlined" disabled={busy} onClick={() => {
+                  pendingSave.current = null
+                  setDraft({})
+                  setGallery('')
+                  navigate('visit', visit?.id)
+                }}>Отмена</Button>
               </div>
             </form>
           )}
         </section>
       )}
+    </>
+  )
+}
+
+function App() {
+  const [session, setSession] = useState(undefined)
+  useEffect(() => {
+    if (!supabase) return
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, nextSession) => {
+      setSession(nextSession)
+    })
+    return () => subscription.unsubscribe()
+  }, [])
+
+  return (
+    <main>
+      <header className="diary-header">
+        <img src={`${import.meta.env.BASE_URL}winzavod-logo.svg`} alt="Центр современного искусства Винзавод" width="111" height="125" />
+        <span>Выставочный дневник Винзавода</span>
+      </header>
+      {!supabase ? <section><Alert theme="danger" message="Добавьте URL и клиентский ключ Supabase в .env.local." /></section>
+        : session === undefined ? <section><p role="status">Проверяем сеанс…</p></section>
+          : session ? <Diary key={session.user.id} session={session} /> : <EmailAccess />}
     </main>
   )
 }
